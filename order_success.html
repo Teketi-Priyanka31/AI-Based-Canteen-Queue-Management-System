@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Success</title>
+
+    <link rel="stylesheet" href="order_success.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Home Button -->
+    <div class="home-btn"
+         onclick="window.location.href='student_home.html'">
+
+        <i class="fa-solid fa-house"></i> Home
+
+    </div>
+
+
+    <div class="success-box">
+
+
+        <!-- Success Icon -->
+        <div class="success-icon">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+        </div>
+
+
+        <h1>Order Placed Successfully</h1>
+
+
+        <div class="details">
+
+
+            <!-- Order ID -->
+            <div class="row">
+
+                <span>Order ID</span>
+
+                <strong id="orderId"></strong>
+
+            </div>
+
+
+            <!-- Token -->
+            <div class="row">
+
+                <span>Token Number</span>
+
+                <strong class="token" id="token"></strong>
+
+            </div>
+
+
+            <!-- Payment -->
+            <div class="row">
+
+                <span>Payment Mode</span>
+
+                <strong id="paymentMode"></strong>
+
+            </div>
+
+
+            <!-- Amount -->
+            <div class="row">
+
+                <span>Amount Paid</span>
+
+                <strong id="amount"></strong>
+
+            </div>
+
+
+            <!-- Status -->
+            <div class="row">
+
+                <span>Status</span>
+
+                <strong class="status" id="status"></strong>
+
+            </div>
+
+
+            <!-- Estimated Wait -->
+            <div class="row">
+
+                <span>Estimated Wait</span>
+
+                <strong id="waitTime"></strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="order_success.js"></script>
+
+</body>
+</html>

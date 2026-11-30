@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders</title>
+
+    <link rel="stylesheet" href="my_orders.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="orders-box">
+
+        <div class="orders-icon">
+            <i class="fa-solid fa-receipt"></i>
+        </div>
+
+        <h1>My Orders</h1>
+
+        <!-- Current Order -->
+
+        <div class="current-order">
+
+            <h2>Current Order</h2>
+
+            <div class="row">
+                <span>Order ID</span>
+                <strong>ORD1026</strong>
+            </div>
+
+            <div class="row">
+                <span>Items</span>
+                <strong>Veg Biryani ×1</strong>
+            </div>
+
+            <div class="row">
+                <span>Amount</span>
+                <strong>₹120</strong>
+            </div>
+
+            <div class="row">
+                <span>Status</span>
+                <strong class="preparing">🟡 Preparing</strong>
+            </div>
+
+        </div>
+
+        <div class="history">
+
+            <h2>📜 Previous Orders</h2>
+
+            <button id="toggleBtn" onclick="toggleOrders()">
+                ▼ View Previous Orders
+            </button>
+
+            <div id="previousOrders">
+
+                <!-- Order 1 -->
+
+                <div class="order-card">
+
+                    <div class="row">
+                        <span>Order ID</span>
+                        <strong>ORD1025</strong>
+                    </div>
+
+                    <div class="row">
+                        <span>Date</span>
+                        <strong>28-06-2026</strong>
+                    </div>
+
+                    <div class="row">
+                        <span>Items</span>
+                        <strong>Idly ×2, Coffee ×1</strong>
+                    </div>
+
+                    <div class="row">
+                        <span>Amount</span>
+                        <strong>₹105</strong>
+                    </div>
+
+                    <div class="row">
+                        <span>Status</span>
+                        <strong class="completed">✔ Collected</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="my_orders.js"></script>
+
+</body>
+</html>

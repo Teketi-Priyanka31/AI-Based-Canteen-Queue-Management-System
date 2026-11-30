@@ -1,0 +1,167 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f8f3eb;
+    padding:40px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.cart-box{
+    background:#fff;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.cart-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.cart-header h1{
+    color:#d74dc7;
+    font-size:38px;
+}
+
+.back-btn{
+    background:#d5519e;
+    color:white;
+    text-decoration:none;
+    padding:12px 22px;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:#e66d00;
+}
+
+#cartItems{
+    min-height:auto;
+}
+
+/* Cart Item */
+
+.cart-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#fafafa;
+    border-radius:15px;
+    padding:18px;
+    margin-bottom:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.cart-img{
+    width:110px;
+    height:110px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.details{
+    flex:1;
+    margin-left:25px;
+}
+
+.details h3{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.details p{
+    font-size:18px;
+    color:#555;
+    margin:6px 0;
+}
+
+.cart-item button{
+    background:#dc3545;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.cart-item button:hover{
+    background:#bb2d3b;
+}
+
+/* Total */
+
+.cart-summary{
+    margin-top:15px;
+    border-top:2px solid #eee;
+    padding-top:15px;
+}
+
+.total{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.total h2{
+    font-size:35px;
+}
+
+#grandTotal{
+    color:#ff7a00;
+}
+
+#checkoutBtn{
+    width:100%;
+    padding:18px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:20px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#checkoutBtn:hover{
+    background:#218838;
+}
+
+/* Empty Cart */
+
+.empty-cart{
+    text-align:center;
+    margin-top:120px;
+    color:gray;
+}
+
+.empty-cart i{
+    font-size:90px;
+    color:#ff7a00;
+    margin-bottom:20px;
+}
+
+.empty-cart h2{
+    font-size:35px;
+}
+
+.empty-cart p{
+    font-size:20px;
+    margin-top:10px;
+}

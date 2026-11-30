@@ -1,0 +1,133 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f8f3eb;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    padding:20px;
+}
+
+.orders-box{
+    background:#fff;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+
+.orders-icon{
+    text-align:center;
+    font-size:60px;
+    color:#ff7a00;
+    margin-bottom:15px;
+}
+
+.orders-box h1{
+    text-align:center;
+    color:#ff7a00;
+    margin-bottom:30px;
+}
+
+.current-order{
+    background:#fff8ec;
+    border:2px solid #ffd699;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:30px;
+}
+
+.current-order h2{
+    color:#ff7a00;
+    margin-bottom:15px;
+}
+
+.history h2{
+    color:#444;
+    margin-bottom:15px;
+}
+
+#toggleBtn{
+    width:100%;
+    padding:12px;
+    background:#f180e1;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    margin-bottom:20px;
+}
+
+#toggleBtn:hover{
+    background:#ef71c9;
+}
+
+#previousOrders{
+    display:none;
+}
+
+.order-card{
+    background:#fafafa;
+    border:2px solid #eee;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+}
+
+.row:last-child{
+    border-bottom:none;
+}
+
+.row span{
+    color:#555;
+    font-weight:bold;
+}
+
+.row strong{
+    color:#222;
+}
+
+.preparing{
+    color:#f0ad4e;
+    font-weight:bold;
+}
+
+.completed{
+    color:#28a745;
+    font-weight:bold;
+}
+
+@media(max-width:768px){
+
+    .orders-box{
+        padding:20px;
+    }
+
+    .row{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:8px;
+    }
+
+}

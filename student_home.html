@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Queue - Student Home</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:url("student-bg.jpg") no-repeat center center/cover;
+    background-size:cover;
+    min-height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(95,212,230,.35);
+    z-index:-1;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 35px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+}
+
+.brand-text h1{
+    font-size:34px;
+    color:#222;
+    margin-bottom:3px;
+    letter-spacing:1px;
+}
+
+.brand-text p{
+    color:#555;
+    font-size:17px;
+}
+
+.profile-btn{
+    background:#FFD166;
+    color:#000;
+    text-decoration:none;
+    padding:10px 22px;
+    border-radius:25px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.profile-btn:hover{
+    background:white;
+}
+
+/* ================= WELCOME ================= */
+
+.welcome{
+    text-align:center;
+    margin-top:5px;
+    margin-bottom:18px;
+}
+
+.welcome h2{
+    color:#d62828;
+    font-size:34px;
+}
+
+/* ================= LOCATION + SEARCH ================= */
+
+.top-bar{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:20px;
+}
+
+.location-box{
+    width:240px;
+    position:relative;
+}
+
+.location-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:#faf9f7;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.location-btn:hover{
+    background:white;
+}
+
+.location-menu{
+    display:none;
+    position:absolute;
+    width:100%;
+    margin-top:8px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 5px 18px rgba(0,0,0,.25);
+    overflow:hidden;
+    z-index:999;
+}
+
+.location-menu a{
+    display:block;
+    padding:12px;
+    text-decoration:none;
+    color:#333;
+    border-bottom:1px solid #eee;
+}
+
+.location-menu a:hover{
+    background:#FFD166;
+}
+
+.search-container{
+    flex:1;
+    max-width:650px;
+    position:relative;
+}
+
+.search-container input{
+    width:100%;
+    padding:14px 18px;
+    border:none;
+    border-radius:30px;
+    outline:none;
+    font-size:16px;
+}
+
+.college-list{
+    display:none;
+    background:white;
+    border-radius:12px;
+    margin-top:8px;
+    max-height:400px;
+    overflow-y:auto;
+    box-shadow:0 5px 18px rgba(0,0,0,.25);
+}
+
+.college-list div{
+    padding:12px;
+    cursor:pointer;
+    border-bottom:1px solid #eee;
+}
+
+.college-list div:hover{
+    background:#FFD166;
+}
+
+/* ================= POPUP ================= */
+
+.popup{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:360px;
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+    z-index:1000;
+}
+
+.popup h2{
+    text-align:center;
+    margin-bottom:18px;
+}
+
+.popup input{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.popup button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#FFD166;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.close{
+    float:right;
+    color:red;
+    cursor:pointer;
+    font-size:22px;
+}
+
+/* ================= FEATURE CARDS ================= */
+
+.container{
+    width:90%;
+    margin:20px auto;
+    display:grid;
+    grid-template-columns:repeat(3,230px);
+    justify-content:center;
+    gap:22px;
+}
+
+.card{
+    background:rgba(70,70,70,.92);
+    color:white;
+    border-radius:18px;
+    text-align:center;
+    padding:22px;
+    height:165px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card i{
+    font-size:36px;
+    color:#FFD166;
+    margin-bottom:12px;
+}
+
+.card h3{
+    margin-bottom:8px;
+    font-size:22px;
+}
+
+.card p{
+    font-size:14px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    color:white;
+    margin-top:12px;
+    font-size:15px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+body{
+overflow:auto;
+}
+
+.container{
+grid-template-columns:repeat(2,230px);
+}
+
+.top-bar{
+flex-direction:column;
+align-items:center;
+}
+
+.search-container{
+width:100%;
+}
+
+}
+
+@media(max-width:600px){
+
+body{
+overflow:auto;
+}
+
+.header{
+flex-direction:column;
+gap:15px;
+}
+
+.brand{
+flex-direction:column;
+text-align:center;
+}
+
+.container{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="brand">
+
+        <img src="images/logo.jpg" alt="Logo" class="logo">
+
+        <div class="brand-text">
+            <h1>ONLINE FOOD ORDERING SYSTEM </h1>
+            
+        </div>
+
+    </div>
+
+    <a href="profile.html" class="profile-btn">
+        <i class="fa-solid fa-user"></i> Profile
+    </a>
+
+</header>
+
+<!-- ================= WELCOME ================= -->
+
+<div class="welcome">
+    <h2>Welcome Student 👋</h2>
+</div>
+
+<!-- ================= LOCATION + SEARCH ================= -->
+
+<div class="top-bar">
+
+    <!-- Location -->
+
+    <div class="location-box">
+
+        <button class="location-btn" onclick="toggleMenu()">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            Select Location
+
+        </button>
+
+        <div class="location-menu" id="locationMenu">
+
+            <a href="#">
+                📍 Current Location
+            </a>
+
+            <a href="#" onclick="openPopup()">
+                ➕ Add New Address
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="search-container">
+
+        <input
+            type="text"
+            id="collegeSearch"
+            placeholder="🔍 Search Engineering College..."
+            onkeyup="filterCollege()">
+
+     <div class="college-list" id="collegeList">
+
+<div onclick="selectCollege(this)">Andhra University College of Engineering</div>
+<div onclick="selectCollege(this)">Andhra University College of Pharmaceutical Sciences</div>
+<div onclick="selectCollege(this)">GITAM School of Technology</div>
+<div onclick="selectCollege(this)">Gayatri Vidya Parishad College of Engineering</div>
+<div onclick="selectCollege(this)">ANITS - Anil Neerukonda Institute of Technology & Sciences</div>
+<div onclick="selectCollege(this)">Vignan Institute of Information Technology (VIIT)</div>
+<div onclick="selectCollege(this)">Raghu Engineering College</div>
+<div onclick="selectCollege(this)">Raghu Institute of Technology</div>
+<div onclick="selectCollege(this)">BABA Institute of Technology and Sciences</div>
+<div onclick="selectCollege(this)">Avanthi Institute of Engineering and Technology</div>
+<div onclick="selectCollege(this)">MVGR College of Engineering</div>
+<div onclick="selectCollege(this)">Sanketika Vidya Parishad Engineering College</div>
+<div onclick="selectCollege(this)">VSM College of Engineering</div>
+<div onclick="selectCollege(this)">Lendi Institute of Engineering and Technology</div>
+<div onclick="selectCollege(this)">Miracle Educational Society Group of Institutions</div>
+<div onclick="selectCollege(this)">Wellfare Institute of Science Technology and Management (WISTM)</div>
+<div onclick="selectCollege(this)">Chaitanya Engineering College</div>
+<div onclick="selectCollege(this)">Dr. Lankapalli Bullayya College of Engineering</div>
+<div onclick="selectCollege(this)">Visakha Technical Campus</div>
+<div onclick="selectCollege(this)">Swarnandhra College of Engineering and Technology</div>
+<div onclick="selectCollege(this)">Pragati Engineering College</div>
+<div onclick="selectCollege(this)">Aditya Engineering College</div>
+<div onclick="selectCollege(this)">Aditya College of Engineering</div>
+<div onclick="selectCollege(this)">Srkr Engineering College</div>
+<div onclick="selectCollege(this)">Prasad V. Potluri Siddhartha Institute of Technology (PVPSIT)</div>
+<div onclick="selectCollege(this)">Vasireddy Venkatadri Institute of Technology (VVIT)</div>
+<div onclick="selectCollege(this)">KL University</div>
+<div onclick="selectCollege(this)">Lakireddy Bali Reddy College of Engineering (LBRCE)</div>
+<div onclick="selectCollege(this)">JNTU College of Engineering Kakinada</div>
+<div onclick="selectCollege(this)">University College of Engineering Narasaraopet</div>
+<div onclick="selectCollege(this)">NRI Institute of Technology</div>
+<div onclick="selectCollege(this)">Kallam Haranadhareddy Institute of Technology</div>
+<div onclick="selectCollege(this)">Pragati Engineering College Surampalem</div>
+<div onclick="selectCollege(this)">Dhanekula Institute of Engineering and Technology</div>
+<div onclick="selectCollege(this)">Narasaraopeta Engineering College</div>
+<div onclick="selectCollege(this)">Pydah College of Engineering</div>
+<div onclick="selectCollege(this)">Sri Vasavi Engineering College</div>
+<div onclick="selectCollege(this)">Bonam Venkata Chalamayya Engineering College (BVC)</div>
+<div onclick="selectCollege(this)">GIET Engineering College</div>
+<div onclick="selectCollege(this)">Vignan Institute of Engineering for Women</div>
+
+</div>
+
+    </div>
+
+</div>
+
+<!-- ================= POPUP ================= -->
+
+<div class="popup" id="popup">
+
+    <span class="close" onclick="closePopup()">&times;</span>
+
+    <h2>Add New Address</h2>
+
+    <input type="text" placeholder="House No.">
+
+    <input type="text" placeholder="Area / Street">
+
+    <input type="text" placeholder="City">
+
+    <input type="text" placeholder="Pincode">
+
+    <button>Save Address</button>
+
+</div>
+
+<!-- ================= FEATURES ================= -->
+
+<div class="container">
+
+    <!-- Card 1 -->
+
+    <div class="card" onclick="location.href='menu.html'">
+
+        <i class="fa-solid fa-utensils"></i>
+
+        <h3>Browse Menu</h3>
+
+        <p>View today's delicious menu.</p>
+
+    </div>
+
+    <!-- Card 2 -->
+
+    <div class="card" onclick="location.href='online_order.html'">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        <h3>Online Ordering</h3>
+
+        <p>Place food orders online.</p>
+
+    </div>
+
+    <!-- Card 3 -->
+
+    <div class="card" onclick="location.href='queue_status.html'">
+
+        <i class="fa-solid fa-users"></i>
+
+        <h3>Queue Status</h3>
+
+        <p>Track your live queue.</p>
+
+    </div>
+
+    <!-- Card 4 -->
+
+    <div class="card" onclick="location.href='my_orders.html'">
+
+        <i class="fa-solid fa-clipboard-list"></i>
+
+        <h3>My Orders</h3>
+
+        <p>View your previous orders.</p>
+
+    </div>
+
+    <!-- Card 5 -->
+
+    <div class="card" onclick="location.href='feedback.html'">
+
+        <i class="fa-solid fa-star"></i>
+
+        <h3>Feedback</h3>
+
+        <p>Rate your canteen experience.</p>
+
+    </div>
+
+    <!-- Card 6 -->
+
+    <div class="card" onclick="location.href='contact.html'">
+
+        <i class="fa-solid fa-phone"></i>
+
+        <h3>Contact Us</h3>
+
+        <p>Reach the canteen staff.</p>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 Smart Queue Management System
+
+</footer>
+<script>
+
+// ================= LOCATION MENU =================
+
+function toggleMenu(){
+
+    let menu=document.getElementById("locationMenu");
+
+    if(menu.style.display==="block"){
+        menu.style.display="none";
+    }else{
+        menu.style.display="block";
+    }
+
+}
+
+// ================= POPUP =================
+
+function openPopup(){
+
+    document.getElementById("popup").style.display="block";
+
+    document.getElementById("locationMenu").style.display="none";
+
+}
+
+function closePopup(){
+
+    document.getElementById("popup").style.display="none";
+
+}
+
+// ================= CLOSE MENU WHEN CLICKING OUTSIDE =================
+
+window.onclick=function(event){
+
+    let menu=document.getElementById("locationMenu");
+
+    let popup=document.getElementById("popup");
+
+    let button=document.querySelector(".location-btn");
+
+    if(button &&
+       event.target!=button &&
+       !button.contains(event.target) &&
+       !menu.contains(event.target)){
+
+        menu.style.display="none";
+
+    }
+
+    if(event.target==popup){
+
+        popup.style.display="none";
+
+    }
+
+}
+
+// ================= SAVE ADDRESS =================
+
+document.querySelector(".popup button").addEventListener("click",function(){
+
+    alert("Address saved successfully!");
+
+    closePopup();
+
+});
+
+// ================= COLLEGE SEARCH =================
+
+document.getElementById("collegeSearch").addEventListener("click",function(){
+
+    document.getElementById("collegeList").style.display="block";
+
+});
+
+function filterCollege(){
+
+    let input=document.getElementById("collegeSearch").value.toUpperCase();
+
+    let list=document.getElementById("collegeList");
+
+    let items=list.getElementsByTagName("div");
+
+    list.style.display="block";
+
+    for(let i=0;i<items.length;i++){
+
+        let txt=items[i].innerText.toUpperCase();
+
+        if(txt.includes(input)){
+
+            items[i].style.display="block";
+
+        }
+
+        else{
+
+            items[i].style.display="none";
+
+        }
+
+    }
+
+}
+
+function selectCollege(element){
+
+    document.getElementById("collegeSearch").value=element.innerHTML;
+
+    document.getElementById("collegeList").style.display="none";
+
+}
+
+// ================= HIDE DROPDOWN =================
+
+document.addEventListener("click",function(e){
+
+    let search=document.getElementById("collegeSearch");
+
+    let list=document.getElementById("collegeList");
+
+    if(search && list &&
+       !search.contains(e.target) &&
+       !list.contains(e.target)){
+
+        list.style.display="none";
+
+    }
+
+});
+
+// ================= CHECK COLLEGE BEFORE OPENING FEATURES =================
+
+const cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+    card.addEventListener("click",function(e){
+
+        let college=document.getElementById("collegeSearch").value;
+
+        if(college.trim()==""){
+
+            e.preventDefault();
+
+            alert("Please select your Engineering College first.");
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

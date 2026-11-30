@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f8f3eb;
+}
+
+/* =======================
+   LAYOUT
+======================= */
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* =======================
+   SIDEBAR
+======================= */
+
+.sidebar{
+    width:250px;
+    background:#fff;
+    padding:30px 20px;
+    box-shadow:2px 0 12px rgba(0,0,0,.08);
+}
+
+.sidebar h2{
+    text-align:center;
+    color:#ff7a00;
+    margin-bottom:30px;
+    font-size:42px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    padding:18px;
+    margin-bottom:12px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:20px;
+    transition:.3s;
+}
+
+.sidebar li i{
+    color:#ff7a00;
+    margin-right:12px;
+}
+
+.sidebar li:hover,
+.sidebar .active{
+    background:#ff7a00;
+    color:#fff;
+}
+
+.sidebar li:hover i,
+.sidebar .active i{
+    color:#fff;
+}
+
+/* =======================
+   MAIN
+======================= */
+
+.main{
+    flex:1;
+    padding:30px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.topbar h1{
+    font-size:40px;
+    color:#222;
+}
+
+.search{
+    position:relative;
+}
+
+.search input{
+    width:420px;
+    padding:14px 50px 14px 18px;
+    border:none;
+    outline:none;
+    border-radius:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    font-size:18px;
+}
+
+.search i{
+    position:absolute;
+    right:18px;
+    top:16px;
+    color:#ff7a00;
+    font-size:22px;
+}
+
+.cart{
+    position:relative;
+    color:#ff7a00;
+    font-size:40px;
+}
+
+.cart span{
+    position:absolute;
+    top:-10px;
+    right:-10px;
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:red;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:12px;
+}
+
+/* =======================
+   FOOD GRID
+======================= */
+
+.food-grid{
+    display:grid;
+    grid-template-columns:repeat(4,180px);
+    justify-content:center;
+    gap:20px;
+}
+
+/* =======================
+   CARD
+======================= */
+
+.card{
+    background:#fff;
+    border-radius:15px;
+    padding:10px;
+    width:180px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,.12);
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:150px;
+    height:95px;
+    object-fit:cover;
+    border-radius:10px;
+    margin:auto;
+    display:block;
+}
+.card h3{
+    font-size:16px;
+    margin-top:10px;
+}
+.card h4{
+    font-size:16px;
+    margin:8px 0;
+    color:#ff7a00;
+}
+
+/* =======================
+   QUANTITY
+======================= */
+
+.quantity{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    margin:15px 0;
+}
+
+.quantity button{
+    width:30px;
+    height:30px;
+    font-size:18px;
+}
+.quantity span{
+    font-size:18px;
+    font-weight:600;
+}
+
+/* =======================
+   BUTTON
+======================= */
+
+.cart-btn{
+    width:100%;
+    padding:8px;
+    font-size:14px;
+}
+
+.cart-btn:hover{
+    background:#e66900;
+}

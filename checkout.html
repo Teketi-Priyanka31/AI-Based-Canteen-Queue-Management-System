@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+
+    <link rel="stylesheet" href="checkout.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="checkout-box">
+
+        <h1>
+            <i class="fa-solid fa-credit-card"></i> Checkout
+        </h1>
+
+        <!-- Student Details -->
+        <div class="section">
+
+            <h2>
+                <i class="fa-solid fa-user"></i> Student Details
+            </h2>
+
+            <div class="details">
+
+                <p>
+                    <strong>Name :</strong>
+                    <span id="studentName">Priya Joy</span>
+                </p>
+
+                <p>
+                    <strong>Phone :</strong>
+                    <span id="studentPhone">9876543210</span>
+                </p>
+
+                <p>
+                    <strong>Department :</strong>
+                    <span id="studentDepartment">CSE</span>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Order Summary -->
+        <div class="section">
+
+            <h2>
+                <i class="fa-solid fa-cart-shopping"></i> Order Summary
+            </h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+
+                <tbody id="orderItems">
+                </tbody>
+
+            </table>
+
+            <div class="total">
+                Total : <span id="orderTotal">₹0</span>
+            </div>
+
+        </div>
+
+
+        <!-- Payment -->
+        <div class="payment-option">
+    <label>
+        <input type="radio"
+               name="payment"
+               value="Cash at Counter"
+               checked>
+        Cash at Counter
+    </label>
+</div>
+
+<div class="payment-option">
+    <label>
+        <input type="radio"
+               name="payment"
+               value="UPI">
+        UPI
+    </label>
+</div>
+
+        </div>
+
+
+        <!-- Terms -->
+        <div class="agree">
+
+            <label>
+                <input type="checkbox">
+                I agree to place this order.
+            </label>
+
+        </div>
+
+
+        <button id="confirmBtn">
+            Confirm Order
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="checkout.js"></script>
+
+</body>
+</html>

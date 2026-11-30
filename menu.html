@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canteen Menu</title>
+
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>CANTEEN</h2>
+
+        <ul>
+
+            <li class="active" onclick="showCategory('tiffins',this)">
+                <i class="fa-solid fa-utensils"></i> Tiffins
+            </li>
+
+            <li onclick="showCategory('lunch',this)">
+                <i class="fa-solid fa-bowl-rice"></i> Lunch
+            </li>
+
+            <li onclick="showCategory('cakes',this)">
+                <i class="fa-solid fa-cake-candles"></i> Cakes
+            </li>
+
+            <li onclick="showCategory('snacks',this)">
+                <i class="fa-solid fa-burger"></i> Snacks
+            </li>
+
+            <li onclick="showCategory('chocolates',this)">
+                <i class="fa-solid fa-cookie-bite"></i> Chocolates
+            </li>
+
+            <li onclick="showCategory('drinks',this)">
+                <i class="fa-solid fa-mug-hot"></i> Drinks
+            </li>
+
+            <li onclick="showCategory('stationery',this)">
+                <i class="fa-solid fa-pencil"></i> Stationery
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main -->
+
+    <div class="main">
+
+        <div class="topbar">
+
+            <h1>Canteen Menu</h1>
+
+            <div class="search">
+
+                <input type="text" placeholder="Search Food...">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </div>
+
+            <div class="cart" onclick="window.location.href='cart.html'" style="cursor:pointer;">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span id="cartCount">0</span>
+            </div>
+
+        </div>
+
+        <!-- ================= TIFFINS ================= -->
+
+        <section id="tiffins" class="menu-section">
+
+            <h2 class="section-title">🍽️ Tiffins</h2>
+
+            <div class="food-grid">
+                <!-- Card 1 -->
+<div class="card">
+    <img src="images/idly.jpg" alt="Idly">
+    <h3>Idly</h3>
+    <h4>₹30</h4>
+
+    <div class="quantity">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+    </div>
+
+    <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+    </button>
+</div>
+
+<!-- Card 2 -->
+<div class="card">
+    <img src="images/masaladosa.jpg" alt="Masala Dosa">
+    <h3>Masala Dosa</h3>
+    <h4>₹60</h4>
+
+    <div class="quantity">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+    </div>
+
+    <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+    </button>
+</div>
+
+<!-- Card 3 -->
+<div class="card">
+    <img src="images/plaindosa.jpg" alt="Plain Dosa">
+    <h3>Plain Dosa</h3>
+    <h4>₹40</h4>
+
+    <div class="quantity">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+    </div>
+
+    <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+    </button>
+</div>
+
+<!-- Card 4 -->
+<div class="card">
+    <img src="images/oniondosa.jpg" alt="Onion Dosa">
+    <h3>Onion Dosa</h3>
+    <h4>₹50</h4>
+
+    <div class="quantity">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+    </div>
+
+    <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+    </button>
+</div>
+
+<!-- Card 5 -->
+<div class="card">
+    <img src="images/onionbonda.jpg" alt="Onion Bonda">
+    <h3>Onion Bonda</h3>
+    <h4>₹35</h4>
+
+    <div class="quantity">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+    </div>
+
+    <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+    </button>
+</div>
+
+<!-- Card 6 -->
+<div class="card">
+    <img src="images/mysorebonda.jpg" alt="Mysore Bonda">
+    <h3>Mysore Bonda</h3>
+    <h4>₹35</h4>
+
+    <div class="quantity">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+    </div>
+
+    <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+    </button>
+</div>
+
+<!-- Card 7 -->
+<div class="card">
+    <img src="images/puri.jpg" alt="Puri">
+    <h3>Puri</h3>
+    <h4>₹40</h4>
+
+    <div class="quantity">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+    </div>
+
+    <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+    </button>
+</div>
+
+<!-- Card 8 -->
+<div class="card">
+    <img src="images/sambaridly.jpg" alt="Sambar Idly">
+    <h3>Sambar Idly</h3>
+    <h4>₹45</h4>
+
+    <div class="quantity">
+        <button>-</button>
+        <span>1</span>
+        <button>+</button>
+    </div>
+
+    <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+    </button>
+</div>
+
+</div>
+</section>
+<!-- ================= LUNCH ================= -->
+
+<section id="lunch" class="menu-section" style="display:none;">
+
+    <h2 class="section-title">🍛 Lunch</h2>
+
+    <div class="food-grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+            <img src="images/noodles.jpg" alt="Noodles">
+            <h3>Noodles</h3>
+            <h4>₹80</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <img src="images/vegfriedrice.jpg" alt="Veg Fried Rice">
+            <h3>Veg Fried Rice</h3>
+            <h4>₹90</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <img src="images/chickenfriedrice.jpg" alt="Chicken Fried Rice">
+            <h3>Chicken Fried Rice</h3>
+            <h4>₹120</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+            <img src="images/chickenfrybiryani.jpg" alt="Chicken Fry Biryani">
+            <h3>Chicken Fry Biryani</h3>
+            <h4>₹180</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card">
+            <img src="images/chickendumbiryani.jpg" alt="Chicken Dum Biryani">
+            <h3>Chicken Dum Biryani</h3>
+            <h4>₹190</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card">
+            <img src="images/vegmeals.jpg" alt="Veg Meals">
+            <h3>Veg Meals</h3>
+            <h4>₹100</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="card">
+            <img src="images/chapathi.jpg" alt="Chapathi">
+            <h3>Chapathi</h3>
+            <h4>₹60</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="card">
+            <img src="images/parathi.jpg" alt="Paratha">
+            <h3>Paratha</h3>
+            <h4>₹70</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= CAKES ================= -->
+
+<section id="cakes" class="menu-section" style="display:none;">
+
+    <h2 class="section-title">🍰 Cakes</h2>
+
+    <div class="food-grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+            <img src="images/blackforestcake.jpg" alt="Black Forest Cake">
+            <h3>Black Forest Cake</h3>
+            <h4>₹60</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <img src="images/chocolatecake.jpg" alt="Chocolate Cake">
+            <h3>Chocolate Cake</h3>
+            <h4>₹70</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <img src="images/butterscotch.jpg" alt="Butterscotch Cake">
+            <h3>Butterscotch Cake</h3>
+            <h4>₹70</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+            <img src="images/redvelvetcake.jpg" alt="Red Velvet Cake">
+            <h3>Red Velvet Cake</h3>
+            <h4>₹80</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card">
+            <img src="images/vanillacake.jpg" alt="Vanilla Cake">
+            <h3>Vanilla Cake</h3>
+            <h4>₹65</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card">
+            <img src="images/vanillaswissroll.jpg" alt="Vanilla Swiss Roll">
+            <h3>Vanilla Swiss Roll</h3>
+            <h4>₹50</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="card">
+            <img src="images/chocolateswissroll.jpg" alt="Chocolate Swiss Roll">
+            <h3>Chocolate Swiss Roll</h3>
+            <h4>₹55</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="card">
+            <img src="images/pineapplecake.jpg" alt="Pineapple Cake">
+            <h3>Pineapple Cake</h3>
+            <h4>₹70</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= SNACKS ================= -->
+
+<section id="snacks" class="menu-section" style="display:none;">
+
+    <h2 class="section-title">🍟 Snacks</h2>
+
+    <div class="food-grid">
+
+        <!-- Card 1 -->
+        <div class="card">
+            <img src="images/samosa.jpg" alt="Samosa">
+            <h3>Samosa</h3>
+            <h4>₹20</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <img src="images/vegpuff.jpg" alt="Veg Puff">
+            <h3>Veg Puff</h3>
+            <h4>₹25</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <img src="images/eggpuff.jpg" alt="Egg Puff">
+            <h3>Egg Puff</h3>
+            <h4>₹30</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+            <img src="images/panipuri.jpg" alt="Pani Puri">
+            <h3>Pani Puri</h3>
+            <h4>₹30</h4>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <button class="cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+    </div> <!-- main -->
+
+</div> <!-- container -->
+
+<script src="menu.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart</title>
+
+    <link rel="stylesheet" href="cart.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="cart-box">
+
+        <div class="cart-header">
+            <h1><i class="fa-solid fa-cart-shopping"></i> My Cart</h1>
+
+            <a href="menu.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Continue Shopping
+            </a>
+        </div>
+
+        <div id="cartItems">
+
+            <!-- JS will display cart items here -->
+
+        </div>
+
+        <div class="cart-summary">
+
+            <div class="total">
+
+                <h2>Total</h2>
+
+                <h2 id="grandTotal">₹0</h2>
+
+            </div>
+
+            <button id="checkoutBtn">
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="cart.js"></script>
+
+</body>
+</html>

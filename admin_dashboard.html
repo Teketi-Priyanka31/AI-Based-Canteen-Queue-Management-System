@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin_dashboard.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- =========================
+     TOP HEADER
+========================= -->
+
+<header class="top-header">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-utensils"></i>
+
+        <span>Canteen Queue</span>
+
+    </div>
+
+
+    <div class="admin-area">
+
+        <div class="admin-profile">
+
+            <i class="fa-solid fa-user"></i>
+
+            <span>Admin</span>
+
+        </div>
+
+
+        <button class="logout-btn"
+                onclick="logoutAdmin()">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     MAIN LAYOUT
+========================= -->
+
+<div class="dashboard-container">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="menu-item active">
+
+            <i class="fa-solid fa-gauge"></i>
+
+            <span>Dashboard</span>
+
+        </div>
+
+
+        <div class="menu-item"
+             onclick="openFoodManagement()">
+
+            <i class="fa-solid fa-utensils"></i>
+
+            <span>Food Management</span>
+
+        </div>
+
+
+        <div class="menu-item">
+
+            <i class="fa-solid fa-receipt"></i>
+
+            <span>Orders</span>
+
+        </div>
+
+
+        <div class="menu-item">
+
+            <i class="fa-solid fa-users"></i>
+
+            <span>Student / Staff Orders</span>
+
+        </div>
+
+
+        <div class="menu-item">
+
+            <i class="fa-solid fa-list-check"></i>
+
+            <span>Queue Management</span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <div class="page-heading">
+
+            <div>
+
+                <h1>Admin Dashboard</h1>
+
+                <p>
+                    Manage your canteen operations
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             SUMMARY CARDS
+        ========================== -->
+
+        <div class="summary-cards">
+
+
+            <div class="summary-card">
+
+                <div class="card-icon">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                </div>
+
+                <div>
+
+                    <h3 id="todayOrders">
+                        0
+                    </h3>
+
+                    <p>Today's Orders</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="card-icon preparing-icon">
+
+                    <i class="fa-solid fa-fire"></i>
+
+                </div>
+
+                <div>
+
+                    <h3 id="preparingOrders">
+                        0
+                    </h3>
+
+                    <p>Preparing</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="card-icon ready-icon">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                </div>
+
+                <div>
+
+                    <h3 id="readyOrders">
+                        0
+                    </h3>
+
+                    <p>Ready for Pickup</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="card-icon collected-icon">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h3 id="collectedOrders">
+                        0
+                    </h3>
+
+                    <p>Collected</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             QUICK ACTIONS
+        ========================== -->
+
+        <div class="section-title">
+
+            <h2>Quick Management</h2>
+
+            <p>
+                Manage food items and customer orders
+            </p>
+
+        </div>
+
+
+        <div class="quick-actions">
+
+
+            <div class="action-card"
+                 onclick="openFoodManagement()">
+
+                <div class="action-icon">
+
+                    <i class="fa-solid fa-utensils"></i>
+
+                </div>
+
+                <h3>Food Management</h3>
+
+                <p>
+                    Add food items, update prices,
+                    stock and availability.
+                </p>
+
+                <button>
+                    Manage Food
+                </button>
+
+            </div>
+
+
+            <div class="action-card">
+
+                <div class="action-icon">
+
+                    <i class="fa-solid fa-receipt"></i>
+
+                </div>
+
+                <h3>Orders</h3>
+
+                <p>
+                    View student and staff orders
+                    and update order status.
+                </p>
+
+                <button>
+                    Manage Orders
+                </button>
+
+            </div>
+
+
+            <div class="action-card">
+
+                <div class="action-icon">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                </div>
+
+                <h3>Queue Management</h3>
+
+                <p>
+                    Monitor tokens and update
+                    queue status.
+                </p>
+
+                <button>
+                    Manage Queue
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             RECENT ORDERS
+        ========================== -->
+
+        <div class="recent-section">
+
+            <div class="section-title">
+
+                <h2>Recent Orders</h2>
+
+                <p>
+                    Latest student and staff orders
+                </p>
+
+            </div>
+
+
+            <div class="empty-orders">
+
+                <i class="fa-solid fa-receipt"></i>
+
+                <h3>No Orders Yet</h3>
+
+                <p>
+                    New orders will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="admin_dashboard.js"></script>
+
+</body>
+
+</html>
